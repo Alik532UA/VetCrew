@@ -1,18 +1,19 @@
 version: 2
 updates:
-  - package-ecosystem: 'npm'
-    directory: '/'
+  - package-ecosystem: npm
+    directory: /
     schedule:
-      interval: 'weekly'
-    open-pull-requests-limit: 10
+      interval: weekly
+    open-pull-requests-limit: 5
     groups:
-      svelte-core:
-        patterns:
-          - 'svelte'
-          - '@sveltejs/*'
-      tooling:
-        patterns:
-          - 'eslint*'
-          - 'prettier*'
-          - 'typescript*'
-          - 'vitest*'
+      dev-minor:
+        dependency-type: development
+        update-types: [minor, patch]
+      prod-minor:
+        dependency-type: production
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

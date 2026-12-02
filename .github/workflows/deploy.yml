@@ -41,9 +41,13 @@ jobs:
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run check
 
-      - name: Lint formatting and code
+      - name: Lint formatting
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: npm run lint
+        run: npm run lint:format
+
+      - name: Lint code
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run lint:code
 
       - name: Run unit tests
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
@@ -112,7 +116,7 @@ jobs:
 
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
