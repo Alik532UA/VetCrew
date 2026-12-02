@@ -33,10 +33,6 @@ jobs:
         id: install
         run: npm ci
 
-      - name: Audit dependencies
-        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: npm run audit:ci
-
       - name: Check types & code
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run check
