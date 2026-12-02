@@ -2,7 +2,8 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import config from '../svelte.config.js';
+
+import { loadConfig } from '@sveltejs/load-config';
 
 /**
  * Хеш інлайн-скрипта у CSP мусить збігатися з тим, що обчислить БРАУЗЕР (SECURITY-v10 § 6.3.1).
@@ -21,16 +22,21 @@ function inlineScripts(): string[] {
 	const html = readFileSync('src/app.html', 'utf8').replace(/<!--[\s\S]*?-->/g, (comment) =>
 		' '.repeat(comment.length)
 	);
+
 	return [...html.matchAll(/<script\b(?![^>]*\ssrc\s*=)[^>]*>([\s\S]*?)<\/script\s*>/gi)].map(
 		(m) => m[1] ?? ''
 	);
 }
 
-const cspHashes: string[] = (
-	(config as { kit?: { csp?: { directives?: Record<string, string[]> } } }).kit?.csp?.directives?.[
-		'script-src'
-	] ?? []
-).filter((value) => typeof value === 'string' && value.startsWith('sha256-'));
+const loaded = await loadConfig('./', { traverse: false });
+const loadedConfig =
+	loaded && 'config' in loaded
+		? (loaded.config as { csp?: { directives?: Record<string, string[]> } })
+		: undefined;
+
+const cspHashes: string[] = (loadedConfig?.csp?.directives?.['script-src'] ?? []).filter(
+	(value) => typeof value === 'string' && value.startsWith('sha256-')
+);
 
 describe('CSP: хеш інлайн-скрипта збігається з тим, що обчислить браузер', () => {
 	it('перевірка жива: інлайн-скрипт знайдено і в CSP є sha256', () => {

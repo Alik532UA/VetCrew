@@ -1,6 +1,6 @@
 // src/lib/debug/ownScope.ts — лише коли збір логів із пристроїв (DEBUGGING § 3): єдиний модуль, що бачить реєстрації воркера, кеші й бази всього origin
-import { base } from '$app/paths';
-import { STORAGE_PREFIX } from '$lib/services/storagePrefix';
+import { resolve } from '$app/paths';
+import { STORAGE_PREFIX } from '#lib/services/storagePrefix.ts';
 
 /** `scope` реєстрації абсолютний (`https://host/App/`), `base` — шлях (`/App`): порівнюються адреси. */
 export function scopeFor(origin: string, basePath: string): string {
@@ -21,7 +21,7 @@ export function isOwnRegistration(registrationScope: string, scope: string): boo
 	return registrationScope === scope;
 }
 
-const ownScope = (): string => scopeFor(window.location.origin, base);
+const ownScope = (): string => scopeFor(window.location.origin, resolve('').replace(/\/+$/, ''));
 
 export async function unregisterOwnServiceWorkers(): Promise<number> {
 	if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return 0;

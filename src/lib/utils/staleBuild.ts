@@ -1,4 +1,4 @@
-import { sessionStore } from '$lib/services/storage';
+import { sessionStore } from '#lib/services/storage.ts';
 
 /**
  * «ЧАСТИНИ ЗАСТОСУНКУ БІЛЬШЕ НЕМАЄ НА СЕРВЕРІ» — уніфіковане розпізнавання (VERSIONING-v10 § 6).

@@ -3,16 +3,16 @@
 	import { setContext } from 'svelte';
 	import { updated } from '$app/state';
 	import { beforeNavigate } from '$app/navigation';
-	import { themeStore } from '$lib/theme.svelte';
-	import { langStore } from '$lib/lang.svelte';
-	import { toggleFullscreen } from '$lib/services/fullscreen';
-	import { logService } from '$lib/services/logService.svelte';
-	import { freshLoad } from '$lib/utils/staleBuild';
-	import { HotkeyService } from '$lib/hotkeys/hotkeys';
-	import ServiceBadge from '$lib/components/ServiceBadge.svelte';
-	import ErrorFallback from '$lib/components/ErrorFallback.svelte';
-	import BackgroundLayer from '$lib/components/BackgroundLayer.svelte';
-	import BackgroundSettingsPanel from '$lib/components/BackgroundSettingsPanel.svelte';
+	import { themeStore } from '#lib/theme.svelte.ts';
+	import { langStore } from '#lib/lang.svelte.ts';
+	import { toggleFullscreen } from '#lib/services/fullscreen.ts';
+	import { logService } from '#lib/services/logService.svelte.ts';
+	import { freshLoad } from '#lib/utils/staleBuild.ts';
+	import { HotkeyService } from '#lib/hotkeys/hotkeys.ts';
+	import ServiceBadge from '#lib/components/ServiceBadge.svelte';
+	import ErrorFallback from '#lib/components/ErrorFallback.svelte';
+	import BackgroundLayer from '#lib/components/BackgroundLayer.svelte';
+	import BackgroundSettingsPanel from '#lib/components/BackgroundSettingsPanel.svelte';
 	import type { Snippet } from 'svelte';
 
 	interface Props {
@@ -26,6 +26,7 @@
 	 * опубліковано новий деплой (VERSIONING-v10 § 6).
 	 */
 	beforeNavigate((navigation) => {
+		if (navigation.shallow && navigation.type === 'goto') return;
 		if (!updated.current || navigation.willUnload || !navigation.to?.url) return;
 		logService.info('app', 'new build - full navigation', { to: navigation.to.url.pathname });
 		navigation.cancel();

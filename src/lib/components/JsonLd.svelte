@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { jsonLdScript } from '$lib/security/jsonLd';
+	import { jsonLdScript } from '#lib/security/jsonLd.ts';
 
 	interface Props {
 		schema: object;

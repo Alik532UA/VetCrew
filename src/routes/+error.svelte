@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { base } from '$app/paths';
-	import { langStore } from '$lib/lang.svelte';
-	import { themeStore } from '$lib/theme.svelte';
+	import { resolve } from '$app/paths';
+	import { langStore } from '#lib/lang.svelte.ts';
+	import { themeStore } from '#lib/theme.svelte.ts';
 
 	let status = $derived(page.status || 404);
 	let is404 = $derived(status === 404);
@@ -18,9 +18,10 @@
 <div class="error-page-container">
 	<!-- Top Bar -->
 	<header class="error-topbar">
-		<a href="{base}/" class="brand-link" aria-label="Vet Crew">
-			<span class="brand-wordmark">VET CREW</span>
-		</a>
+		<a href="{resolve('')}/" class="brand-link" aria-label="Vet Crew"
+			><span class="brand-wordmark">VET CREW</span></a
+		>
+
 		<div class="top-controls">
 			<button
 				type="button"
@@ -103,7 +104,7 @@
 			</p>
 
 			<div class="btn-group">
-				<a href="{base}/" class="home-btn">
+				<a href="{resolve('')}/" class="home-btn">
 					<svg
 						width="18"
 						height="18"
@@ -146,7 +147,7 @@
 						>
 							<path
 								d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
-							/>
+							></path>
 						</svg>
 						<span>{langStore.current === 'uk' ? 'Підтримати (Донат)' : 'Support (Donate)'}</span>
 					</a>

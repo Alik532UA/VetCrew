@@ -1,8 +1,8 @@
 // src/lib/services/servedVersion.test.ts — тести перевірки версії сервера (VERSIONING-v10 § 2.2, § 4.3)
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$app/environment', () => ({ browser: true }));
-vi.mock('$app/paths', () => ({ base: '' }));
+vi.mock('$app/env', () => ({ browser: true }));
+vi.mock('$app/paths', () => ({ asset: (p: string) => (p.startsWith('/') ? p : `/${p}`) }));
 
 import { fetchServedVersion } from './servedVersion';
 import { logService } from './logService.svelte';

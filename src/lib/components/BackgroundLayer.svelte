@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import { asset } from '$app/paths';
 	import { bgStore } from '../controllers/background.svelte';
 
 	const isImageMode = $derived(bgStore.mode === 'image');
 	const overlayAlpha = $derived(bgStore.currentOpacity / 100);
-	const bgUrl = `${base}/bg/vetcrew-bg.webp`;
+	const bgUrl = asset('bg/vetcrew-bg.webp');
 	const solidBg = $derived(bgStore.currentSolidColor);
 	const overlayBg = $derived(bgStore.currentOverlayColor);
 </script>

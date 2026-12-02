@@ -1,7 +1,17 @@
 // src/tsconfig.test.ts — GATE-TS-STRICT
 import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
-import config from '../svelte.config.js';
+import { loadConfig } from '@sveltejs/load-config';
+
+const loaded = await loadConfig('./', { traverse: false });
+const loadedConfig =
+	loaded && 'config' in loaded
+		? (loaded.config as {
+				compilerOptions?: {
+					runes?: boolean | ((args: { filename: string }) => boolean | undefined);
+				};
+			})
+		: undefined;
 
 /** Зібраний tsconfig — з extends, як його бачить svelte-check, а не текст файлу. */
 const file = ts.readConfigFile('tsconfig.json', ts.sys.readFile);
@@ -40,8 +50,8 @@ describe('tsconfig: прапорці § 1.1', () => {
 		expect(REQUIRED.filter((flag) => options[flag] !== true)).toEqual([]);
 	});
 
-	it('svelte.config.js примушує руни в коді проєкту й лишає бібліотекам їхній режим (§ 1.1.1)', () => {
-		const runes = config.compilerOptions?.runes;
+	it('vite.config.ts примушує руни в коді проєкту й лишає бібліотекам їхній режим (§ 1.1.1)', () => {
+		const runes = loadedConfig?.compilerOptions?.runes;
 		const modeOf = (filename: string) =>
 			typeof runes === 'function' ? runes({ filename }) : runes;
 		expect(

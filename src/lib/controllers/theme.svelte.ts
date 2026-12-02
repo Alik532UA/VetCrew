@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { safeLocalStorage } from '../services/storage';
 
 export type Theme = 'dark' | 'light';

@@ -1,5 +1,5 @@
 // src/lib/services/logService.svelte.ts
-import { browser, dev } from '$app/environment';
+import { browser, dev } from '$app/env';
 import { redact } from './redact';
 import { safeSessionStorage } from './storage';
 import { APP_VERSION } from '../config/version';

@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { safeLocalStorage } from '../services/storage';
 import { themeStore } from './theme.svelte';
 
@@ -84,24 +84,28 @@ class BackgroundStore {
 				if (typeof parsed.darkOpacity === 'number' && Number.isFinite(parsed.darkOpacity)) {
 					this.darkOpacity = Math.min(100, Math.max(0, Math.round(parsed.darkOpacity)));
 				}
+
 				if (
 					typeof parsed.lightOverlayColor === 'string' &&
 					/^#[0-9a-f]{3,8}$/i.test(parsed.lightOverlayColor)
 				) {
 					this.lightOverlayColor = parsed.lightOverlayColor;
 				}
+
 				if (
 					typeof parsed.darkOverlayColor === 'string' &&
 					/^#[0-9a-f]{3,8}$/i.test(parsed.darkOverlayColor)
 				) {
 					this.darkOverlayColor = parsed.darkOverlayColor;
 				}
+
 				if (
 					typeof parsed.lightSolidColor === 'string' &&
 					/^#[0-9a-f]{3,8}$/i.test(parsed.lightSolidColor)
 				) {
 					this.lightSolidColor = parsed.lightSolidColor;
 				}
+
 				if (
 					typeof parsed.darkSolidColor === 'string' &&
 					/^#[0-9a-f]{3,8}$/i.test(parsed.darkSolidColor)

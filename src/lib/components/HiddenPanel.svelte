@@ -4,8 +4,8 @@
 	import { themeStore } from '../theme.svelte';
 	import { langStore } from '../lang.svelte';
 	import { canFullscreen, toggleFullscreen, isFullscreenActive } from '../services/fullscreen';
-	import type { HotkeyService } from '$lib/hotkeys/hotkeys';
-	import { shortcutLetter } from '$lib/hotkeys/hotkeys';
+	import type { HotkeyService } from '#lib/hotkeys/hotkeys.ts';
+	import { shortcutLetter } from '#lib/hotkeys/hotkeys.ts';
 
 	interface Props {
 		isVisible?: boolean;

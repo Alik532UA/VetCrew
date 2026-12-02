@@ -1,6 +1,6 @@
 // src/lib/debug/ownScope.test.ts — лише коли збір логів із пристроїв (DEBUGGING § 3): правило «своє» на справжніх іменах (DEBUGGING § 3.5)
 import { describe, expect, it } from 'vitest';
-import { STORAGE_PREFIX } from '$lib/services/storage';
+import { STORAGE_PREFIX } from '#lib/services/storage.ts';
 import { isOwnCacheName, isOwnRegistration, scopeFor } from './ownScope';
 
 const HOST = 'https://alik532ua.github.io';

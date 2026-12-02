@@ -1,17 +1,21 @@
 // src/lib/debug/hardReset.ts — лише коли збір логів із пристроїв (DEBUGGING § 3). Аварійне скидання: лише своє, кожен складник окремо, ніколи не кидає
-import { base } from '$app/paths';
-import { logService } from '$lib/services/logService.svelte';
+import { resolve } from '$app/paths';
+import { logService } from '#lib/services/logService.svelte.ts';
 import { deleteOwnCaches, deleteOwnDatabases, unregisterOwnServiceWorkers } from './ownScope';
-import { sessionStore, storage, STORAGE_PREFIX } from '$lib/services/storage';
+import { sessionStore, storage, STORAGE_PREFIX } from '#lib/services/storage.ts';
 
 /** Свої куки — за префіксом імені, видаляються з тим самим `path`, з яким ставилися. */
 function clearOwnCookies(): number {
 	if (typeof document === 'undefined') return 0;
+
 	const own = document.cookie
 		.split(';')
 		.map((pair) => (pair.split('=')[0] ?? '').trim())
 		.filter((name) => name.startsWith(STORAGE_PREFIX));
-	for (const name of own) document.cookie = `${name}=; path=${base}/; max-age=0; SameSite=Lax`;
+
+	for (const name of own)
+		document.cookie = `${name}=; path=${resolve('').replace(/\/+$/, '')}/; max-age=0; SameSite=Lax`;
+
 	return own.length;
 }
 

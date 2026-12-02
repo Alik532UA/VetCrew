@@ -1,9 +1,16 @@
 // src/custom-domain.test.ts — інваріанти переїзду на власний домен (CUSTOM-DOMAIN-v10)
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import config from '../svelte.config.js';
-import { SITE_BASE, SITE_ORIGIN, siteUrl } from '$lib/config/site';
+
+import { loadConfig } from '@sveltejs/load-config';
+import { SITE_BASE, SITE_ORIGIN, siteUrl } from '#lib/config/site.ts';
 import { domainProblems, mainAddress, readConst } from '../scripts/check-build/domain.mjs';
+
+const loaded = await loadConfig('./', { traverse: false });
+const kitConfig =
+	loaded && 'config' in loaded
+		? (loaded.config as { paths?: { base?: string; origin?: string } })
+		: undefined;
 
 describe('CUSTOM-DOMAIN-v10 — переїзд на власний домен vet-crew.org', () => {
 	it('SITE_ORIGIN та SITE_BASE у src/lib/config/site.ts налаштовані на новий домен', () => {
@@ -48,8 +55,8 @@ describe('CUSTOM-DOMAIN-v10 — переїзд на власний домен ve
 		expect(html).not.toContain('alik532ua.github.io');
 	});
 
-	it('prerender.origin у svelte.config.js узгоджено з SITE_ORIGIN', () => {
-		expect(config.kit?.prerender?.origin).toBe('https://vet-crew.org');
+	it('paths.origin у vite.config.ts узгоджено з SITE_ORIGIN', () => {
+		expect(kitConfig?.paths?.origin).toBe('https://vet-crew.org');
 	});
 
 	it('readConst успішно зчитує константу з джерела або кидає помилку', () => {
@@ -66,8 +73,8 @@ describe('CUSTOM-DOMAIN-v10 — переїзд на власний домен ve
 
 	it('domainProblems валідує конфігурацію політики переїзду домену', () => {
 		const policy = {
-			origin: config.kit?.prerender?.origin ?? SITE_ORIGIN,
-			base: config.kit?.paths?.base ?? '',
+			origin: kitConfig?.paths?.origin ?? SITE_ORIGIN,
+			base: kitConfig?.paths?.base ?? '',
 			mainAddress: mainAddress('PROJECT-CONTEXT.md')
 		};
 		expect(policy.origin).toBe('https://vet-crew.org');

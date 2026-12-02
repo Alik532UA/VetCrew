@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { STORAGE_PREFIX } from '$lib/services/storage';
+import { STORAGE_PREFIX } from '#lib/services/storage.ts';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 

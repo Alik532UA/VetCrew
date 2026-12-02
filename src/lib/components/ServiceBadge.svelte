@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { browser, dev } from '$app/environment';
+	import { browser, dev } from '$app/env';
 	import { page } from '$app/state';
 	import { Bug, Check, Copy, EyeOff, RefreshCw, Trash2 } from 'lucide-svelte';
 	import { APP_VERSION } from '../config/version';
@@ -111,6 +111,7 @@
 	<div class="service-report-fallback-wrapper">
 		<div class="fallback-header">
 			<span>Діагностичний звіт</span>
+
 			<button type="button" class="fallback-close" onclick={() => (fallbackReport = null)}>✕</button
 			>
 		</div>

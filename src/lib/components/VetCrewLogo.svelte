@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { MediaQuery } from 'svelte/reactivity';
 	import logoPaths from '../assets/logo-paths.json';
 
@@ -160,15 +160,14 @@
 
 			normX = (e.clientX / winW) * 2 - 1;
 			normY = (e.clientY / winH) * 2 - 1;
-
 			document.documentElement.style.setProperty('--mouse-x', `${(e.clientX / winW) * 100}%`);
 			document.documentElement.style.setProperty('--mouse-y', `${(e.clientY / winH) * 100}%`);
 
 			if (svgElement) {
 				const rect = svgElement.getBoundingClientRect();
+
 				rawSvgX = ((e.clientX - rect.left) / rect.width) * 970.62;
 				rawSvgY = ((e.clientY - rect.top) / rect.height) * 970.62;
-
 				targetGlowX = Math.max(5, Math.min(95, (rawSvgX / 970.62) * 100));
 				targetGlowY = Math.max(5, Math.min(95, (rawSvgY / 970.62) * 100));
 			}
@@ -406,28 +405,29 @@
 					cy="{glowY.toFixed(1)}%"
 					r="75%"
 				>
-					<stop offset="0%" stop-color="#ffffff" stop-opacity="0.18" />
-					<stop offset="40%" stop-color="#ffffff" stop-opacity="0.05" />
-					<stop offset="75%" stop-color="#ffffff" stop-opacity="0.0" />
-					<stop offset="100%" stop-color="#000000" stop-opacity="0.12" />
+					<stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"></stop>
+
+					<stop offset="40%" stop-color="#ffffff" stop-opacity="0.05"></stop>
+
+					<stop offset="75%" stop-color="#ffffff" stop-opacity="0.0"></stop>
+
+					<stop offset="100%" stop-color="#000000" stop-opacity="0.12"></stop>
 				</radialGradient>
 
 				<!-- Subtle metallic rim rim-glow -->
+
 				<linearGradient id="rim-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-					<stop offset="0%" stop-color="#598f3a" stop-opacity="0.8" />
-					<stop offset="50%" stop-color="#ffb327" stop-opacity="0.4" />
-					<stop offset="100%" stop-color="#13371b" stop-opacity="0.9" />
+					<stop offset="0%" stop-color="#598f3a" stop-opacity="0.8"></stop>
+
+					<stop offset="50%" stop-color="#ffb327" stop-opacity="0.4"></stop>
+
+					<stop offset="100%" stop-color="#13371b" stop-opacity="0.9"></stop>
 				</linearGradient>
 
 				<!-- Soft shadow under the paw -->
 				<filter id="paw-shadow" x="-10%" y="-10%" width="120%" height="120%">
-					<feDropShadow
-						dx="0"
-						dy="8"
-						stdDeviation="12"
-						flood-color="#000000"
-						flood-opacity="0.32"
-					/>
+					<feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.32"
+					></feDropShadow>
 				</filter>
 			</defs>
 
@@ -440,7 +440,7 @@
 				fill="var(--logo-bg-circle, #13371b)"
 				stroke="url(#rim-gradient)"
 				stroke-width="5"
-			/>
+			></circle>
 
 			<!-- 2. Dynamic Specular Sheen Overlay -->
 			<circle
@@ -450,7 +450,7 @@
 				r="461.76"
 				fill="url(#specular-highlight)"
 				pointer-events="none"
-			/>
+			></circle>
 
 			<!-- 3. Logo Content Group -->
 			<g id="logo-content" transform="translate(0, 55)">
@@ -462,9 +462,8 @@
 								.def.cx}, {toe.def.cy}) rotate({toe.currRot.toFixed(
 								2
 							)}) scale({toe.currScale.toFixed(3)}) translate(-{toe.def.cx}, -{toe.def.cy})"
+							><path id={toe.def.id} d={toe.def.d}></path></g
 						>
-							<path id={toe.def.id} d={toe.def.d} />
-						</g>
 					{/each}
 
 					<!-- Paw Pad -->
@@ -473,10 +472,8 @@
 							2
 						)}) translate({pawPad.cx}, {pawPad.cy}) scale({padTransform.currScale.toFixed(
 							3
-						)}) translate(-{pawPad.cx}, -{pawPad.cy})"
+						)}) translate(-{pawPad.cx}, -{pawPad.cy})"><path id={pawPad.id} d={pawPad.d}></path></g
 					>
-						<path id={pawPad.id} d={pawPad.d} />
-					</g>
 				</g>
 
 				<!-- Text: VET CREW -->
@@ -487,7 +484,7 @@
 						3
 					)}) translate(-{textVetCrew.cx}, -{textVetCrew.cy})"
 				>
-					<path id="text-vet-crew" fill="var(--logo-vet-crew, #ffb327)" d={textVetCrew.d} />
+					<path id="text-vet-crew" fill="var(--logo-vet-crew, #ffb327)" d={textVetCrew.d}></path>
 				</g>
 			</g>
 		</svg>

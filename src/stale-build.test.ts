@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
  * 3. Запасний шар у `handleError` (hooks.client.ts) — ловить зникнення чанків і перезавантажує свіжу сторінку через sessionStore.
  */
 
-const CONFIG = 'svelte.config.js';
+const CONFIG = 'vite.config.ts';
 const LAYOUT = 'src/routes/+layout.svelte';
 const HOOKS = 'src/hooks.client.ts';
 const STALE = 'src/lib/utils/staleBuild.ts';

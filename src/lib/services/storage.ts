@@ -2,7 +2,7 @@
  * Safe Storage Facade (STORAGE-NAMESPACE-v10 § 2 & § 5)
  * Never throws on SecurityError/QuotaExceededError. Namespaces keys with STORAGE_PREFIX.
  */
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { STORAGE_PREFIX } from './storagePrefix';
 import { logService } from './logService.svelte';
 

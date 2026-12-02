@@ -1,6 +1,6 @@
 // src/lib/debug/debugMode.svelte.ts — лише коли збір логів із пристроїв (DEBUGGING § 3)
-import { dev } from '$app/environment';
-import { storage } from '$lib/services/storage';
+import { dev } from '$app/env';
+import { storage } from '#lib/services/storage.ts';
 
 const KEY = 'debug_mode';
 

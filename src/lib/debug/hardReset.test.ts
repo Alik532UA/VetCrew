@@ -1,9 +1,9 @@
 // src/lib/debug/hardReset.test.ts — лише коли збір логів із пристроїв (DEBUGGING § 3): скидання стирає своє, лишає чуже й переживає збій складника
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { STORAGE_PREFIX } from '$lib/services/storage';
+import { STORAGE_PREFIX } from '#lib/services/storage.ts';
 
-vi.mock('$app/paths', () => ({ base: '/VetCrew' }));
-vi.mock('$app/environment', () => ({ browser: true, dev: false }));
+vi.mock('$app/paths', () => ({ resolve: () => '/VetCrew' }));
+vi.mock('$app/env', () => ({ browser: true, dev: false }));
 
 const HOST = 'https://alik532ua.github.io';
 const OWN_KEY = `${STORAGE_PREFIX}theme`;

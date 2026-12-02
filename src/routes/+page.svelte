@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { getContext } from 'svelte';
 	import VetCrewLogo from '../lib/components/VetCrewLogo.svelte';
 	import ContactLinks from '../lib/components/ContactLinks.svelte';
@@ -7,8 +7,8 @@
 	import ScrollIndicator from '../lib/components/ScrollIndicator.svelte';
 	import { langStore } from '../lib/lang.svelte';
 	import JsonLd from '../lib/components/JsonLd.svelte';
-	import { HotkeyService, shortcutLetter } from '$lib/hotkeys/hotkeys';
-	import { siteUrl } from '$lib/config/site';
+	import { HotkeyService, shortcutLetter } from '#lib/hotkeys/hotkeys.ts';
+	import { siteUrl } from '#lib/config/site.ts';
 
 	const hotkeys = getContext<HotkeyService | undefined>('hotkeys');
 
