@@ -3,8 +3,14 @@ import { safeLocalStorage } from '../services/storage';
 
 export type Theme = 'dark' | 'light';
 
+export const DEFAULT_THEME: Theme = 'light';
+
+export function themeFirstFrame(prefix: string) {
+	return { key: `${prefix}theme`, scheme: DEFAULT_THEME };
+}
+
 class ThemeStore {
-	current = $state<Theme>('light');
+	current = $state<Theme>(DEFAULT_THEME);
 
 	constructor() {
 		if (browser) {
@@ -13,7 +19,7 @@ class ThemeStore {
 			if (saved === 'dark' || saved === 'light') {
 				this.current = saved;
 			} else {
-				this.current = 'light';
+				this.current = DEFAULT_THEME;
 			}
 			this.apply();
 		}

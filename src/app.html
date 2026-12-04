@@ -31,22 +31,23 @@
 		%sveltekit.head%
 		<script>
 			try {
-				const saved =
-					localStorage.getItem('vetcrew_theme') ||
-					localStorage.getItem('vetcrew-dev_theme') ||
-					localStorage.getItem('theme');
-				// ALWAYS default to 'light' regardless of system / browser prefers-color-scheme
-				const theme = saved === 'dark' || saved === 'light' ? saved : 'light';
-				document.documentElement.setAttribute('data-theme', theme);
-				document.documentElement.classList.toggle('dark', theme === 'dark');
-				document.documentElement.classList.toggle('light', theme === 'light');
-				const meta = document.querySelector('meta[name="theme-color"]');
-				if (meta) {
-					meta.setAttribute('content', theme === 'dark' ? '#070e09' : '#f5f8f5');
-				}
-				const metaScheme = document.querySelector('meta[name="color-scheme"]');
-				if (metaScheme) {
-					metaScheme.setAttribute('content', theme === 'dark' ? 'dark' : 'only light');
+				const data = document.querySelector('meta[name="theme-first-frame"]');
+				const key = data?.getAttribute('data-key');
+				if (key) {
+					const saved = localStorage.getItem(key);
+					const fallback = data.getAttribute('data-scheme') === 'dark' ? 'dark' : 'light';
+					const theme = saved === 'dark' || saved === 'light' ? saved : fallback;
+					document.documentElement.setAttribute('data-theme', theme);
+					document.documentElement.classList.toggle('dark', theme === 'dark');
+					document.documentElement.classList.toggle('light', theme === 'light');
+					const meta = document.querySelector('meta[name="theme-color"]');
+					if (meta) {
+						meta.setAttribute('content', theme === 'dark' ? '#070e09' : '#f5f8f5');
+					}
+					const metaScheme = document.querySelector('meta[name="color-scheme"]');
+					if (metaScheme) {
+						metaScheme.setAttribute('content', theme === 'dark' ? 'dark' : 'only light');
+					}
 				}
 			} catch {}
 		</script>

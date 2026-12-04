@@ -3,7 +3,8 @@
 	import { setContext } from 'svelte';
 	import { updated } from '$app/state';
 	import { beforeNavigate } from '$app/navigation';
-	import { themeStore } from '#lib/theme.svelte.ts';
+	import { themeFirstFrame, themeStore } from '#lib/theme.svelte.ts';
+	import { STORAGE_PREFIX } from '#lib/services/storagePrefix.ts';
 	import { langStore } from '#lib/lang.svelte.ts';
 	import { toggleFullscreen } from '#lib/services/fullscreen.ts';
 	import { logService } from '#lib/services/logService.svelte.ts';
@@ -20,6 +21,7 @@
 	}
 
 	let { children }: Props = $props();
+	const firstFrame = themeFirstFrame(STORAGE_PREFIX);
 
 	/**
 	 * Автоматичне перезавантаження на свіжу версію при навігації, якщо на сервері
@@ -56,6 +58,10 @@
 		return hotkeys.init(document);
 	});
 </script>
+
+<svelte:head>
+	<meta name="theme-first-frame" data-key={firstFrame.key} data-scheme={firstFrame.scheme} />
+</svelte:head>
 
 <a href="#main-content" class="skip-link">{langStore.t('skip_to_content')}</a>
 

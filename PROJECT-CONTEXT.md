@@ -35,6 +35,22 @@
 | **STORAGE_PREFIX (prod)** | `vetcrew_`     |
 | **STORAGE_PREFIX (dev)**  | `vetcrew-dev_` |
 
+### Реєстр префіксів на спільному GitHub Pages origin
+
+Власний домен переадресовує також на `alik532ua.github.io/VetCrew/`, де
+сховище спільне з іншими шляхами GitHub Pages. Префікси не перетинаються:
+
+| Проєкт           | Префікс (prod)      | Префікс (dev)           |
+| ---------------- | ------------------- | ----------------------- |
+| adoptananimal    | `adoptananimal_`    | `adoptananimal-dev_`    |
+| VetCrew          | `vetcrew_`          | `vetcrew-dev_`          |
+| VetCrewEmergency | `vetcrewemergency_` | `vetcrewemergency-dev_` |
+| VetCrewGames     | `vetcrewgames_`     | `vetcrewgames-dev_`     |
+| VetCrewHospital  | `vetcrewhospital_`  | `vetcrewhospital-dev_`  |
+
+`VITE_ENV=dev` вибирає dev-префікс; для локального Vite dev-сервера він також
+вибирається автоматично. За замовчуванням у prod використовується prod-префікс.
+
 ### Реєстр ключів сховища
 
 | Ключ (без префікса) | Повний ключ у сховищі | Призначення                                                        | Дозволені значення                                                                                                                                                                                                           |
