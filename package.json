@@ -33,7 +33,7 @@
 		"@sveltejs/kit": "^3.0.0",
 		"@sveltejs/load-config": "^0.2.2",
 		"@sveltejs/vite-plugin-svelte": "^7.0.0",
-		"@types/node": "^22.13.0",
+		"@types/node": "^26.6.11",
 		"eslint": "^10.14.0",
 		"eslint-config-prettier": "^10.1.8",
 		"eslint-plugin-svelte": "^3.23.1",
