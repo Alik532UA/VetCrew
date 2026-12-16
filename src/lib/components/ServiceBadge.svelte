@@ -112,8 +112,9 @@
 		<div class="fallback-header">
 			<span>Діагностичний звіт</span>
 
-			<button type="button" class="fallback-close" onclick={() => (fallbackReport = null)}>✕</button
-			>
+			<button type="button" class="fallback-close" onclick={() => (fallbackReport = null)}>
+				✕
+			</button>
 		</div>
 		<textarea class="service-report-fallback" readonly value={fallbackReport}></textarea>
 	</div>
@@ -208,9 +209,9 @@
 			{/if}
 			<span class="version-text">v{APP_VERSION}</span>
 			{#if hasUpdate}
-				<span class="update-badge" title="Доступна нова версія: v{logService.servedVersion}"
-					>upd</span
-				>
+				<span class="update-badge" title="Доступна нова версія: v{logService.servedVersion}">
+					upd
+				</span>
 			{/if}
 		</button>
 	</div>

@@ -18,9 +18,9 @@
 <div class="error-page-container">
 	<!-- Top Bar -->
 	<header class="error-topbar">
-		<a href={resolve('/')} class="brand-link" aria-label="Vet Crew"
-			><span class="brand-wordmark">VET CREW</span></a
-		>
+		<a href={resolve('/')} class="brand-link" aria-label="Vet Crew">
+			<span class="brand-wordmark">VET CREW</span>
+		</a>
 
 		<div class="top-controls">
 			<button

@@ -155,8 +155,10 @@
 								<span
 									class="swatch-check"
 									style:color={isBright(swatch.hex) ? '#070e09' : '#ffffff'}
-									aria-hidden="true">✓</span
+									aria-hidden="true"
 								>
+									✓
+								</span>
 							{/if}
 						</button>
 					{/each}
@@ -244,8 +246,10 @@
 								<span
 									class="swatch-check"
 									style:color={isBright(swatch.hex) ? '#070e09' : '#ffffff'}
-									aria-hidden="true">✓</span
+									aria-hidden="true"
 								>
+									✓
+								</span>
 							{/if}
 						</button>
 					{/each}

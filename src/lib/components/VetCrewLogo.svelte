@@ -462,8 +462,9 @@
 								.def.cx}, {toe.def.cy}) rotate({toe.currRot.toFixed(
 								2
 							)}) scale({toe.currScale.toFixed(3)}) translate(-{toe.def.cx}, -{toe.def.cy})"
-							><path id={toe.def.id} d={toe.def.d}></path></g
 						>
+							<path id={toe.def.id} d={toe.def.d}></path>
+						</g>
 					{/each}
 
 					<!-- Paw Pad -->
@@ -472,8 +473,10 @@
 							2
 						)}) translate({pawPad.cx}, {pawPad.cy}) scale({padTransform.currScale.toFixed(
 							3
-						)}) translate(-{pawPad.cx}, -{pawPad.cy})"><path id={pawPad.id} d={pawPad.d}></path></g
+						)}) translate(-{pawPad.cx}, -{pawPad.cy})"
 					>
+						<path id={pawPad.id} d={pawPad.d}></path>
+					</g>
 				</g>
 
 				<!-- Text: VET CREW -->
