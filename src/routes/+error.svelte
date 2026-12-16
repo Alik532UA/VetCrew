@@ -18,7 +18,7 @@
 <div class="error-page-container">
 	<!-- Top Bar -->
 	<header class="error-topbar">
-		<a href="{resolve('')}/" class="brand-link" aria-label="Vet Crew"
+		<a href={resolve('/')} class="brand-link" aria-label="Vet Crew"
 			><span class="brand-wordmark">VET CREW</span></a
 		>
 
@@ -104,7 +104,7 @@
 			</p>
 
 			<div class="btn-group">
-				<a href="{resolve('')}/" class="home-btn">
+				<a href={resolve('/')} class="home-btn">
 					<svg
 						width="18"
 						height="18"
