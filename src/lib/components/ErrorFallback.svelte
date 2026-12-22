@@ -79,7 +79,6 @@
 		padding: 2.25rem 1.75rem;
 		background: var(--panel-bg, rgba(20, 20, 20, 0.85));
 		backdrop-filter: blur(20px);
-		-webkit-backdrop-filter: blur(20px);
 		border: 1px solid var(--panel-border, rgba(255, 255, 255, 0.15));
 		border-radius: 20px;
 		box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);

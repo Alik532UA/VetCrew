@@ -237,7 +237,6 @@
 		border-radius: 16px;
 		background: var(--panel-bg, rgba(20, 20, 20, 0.85));
 		backdrop-filter: blur(12px);
-		-webkit-backdrop-filter: blur(12px);
 		color: var(--text-primary, #ffffff);
 		border: 1px solid var(--panel-border, rgba(255, 255, 255, 0.15));
 		box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
@@ -267,7 +266,6 @@
 		min-width: 220px;
 		background: var(--panel-bg, rgba(20, 20, 20, 0.95));
 		backdrop-filter: blur(16px);
-		-webkit-backdrop-filter: blur(16px);
 		border: 1px solid var(--panel-border, rgba(255, 255, 255, 0.15));
 		border-radius: 12px;
 		padding: 6px;

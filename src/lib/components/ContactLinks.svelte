@@ -143,7 +143,6 @@
 	.contact-links.has-capsule {
 		background: var(--panel-bg);
 		backdrop-filter: blur(20px) saturate(180%);
-		-webkit-backdrop-filter: blur(20px) saturate(180%);
 		border-color: var(--panel-border);
 		box-shadow: var(--panel-shadow);
 		padding: 0.55rem 1rem;

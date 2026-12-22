@@ -360,7 +360,6 @@
 			0 20px 48px -10px rgba(0, 0, 0, 0.5),
 			0 0 0 1px rgba(255, 255, 255, 0.05);
 		backdrop-filter: blur(24px);
-		-webkit-backdrop-filter: blur(24px);
 		display: flex;
 		flex-direction: column;
 		gap: 1.05rem;
