@@ -198,6 +198,12 @@
 <JsonLd schema={organizationSchema} />
 
 <main id="main-content" tabindex="-1" class="page-container state-{scrollState}">
+	<h1 class="visually-hidden">
+		{langStore.current === 'uk'
+			? 'Vet Crew — порятунок диких та екзотичних тварин'
+			: 'Vet Crew — wild and exotic animal rescue'}
+	</h1>
+
 	<!-- Central Hero SVG Logo with dynamic cursor reactivity -->
 	<section class="hero-center state-{scrollState}" aria-label="Vet Crew">
 		<VetCrewLogo />
